@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PIP Ready – Mobbing | Audyt + dokumenty + instrukcja</title>
+  <meta name="description" content="PIP Ready – Mobbing: audyt gotowości proceduralnej na kontrolę PIP + raport ryzyk A/B/C + plan 14/30 dni + dokumenty wdrożeniowe. Realizacja online." />
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#111827;
+      --muted:#9ca3af;
+      --text:#e5e7eb;
+      --line:#243045;
+      --accent:#22c55e;
+      --accent2:#60a5fa;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius2: 12px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,.18), transparent 55%),
+                  radial-gradient(900px 500px at 90% 20%, rgba(34,197,94,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,25,.65);
+      border-bottom:1px solid rgba(36,48,69,.5);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(96,165,250,.95));
+      box-shadow: 0 10px 30px rgba(34,197,94,.15);
+    }
+    .nav-links{display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:14px}
+    .nav-links a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:650;
+      gap:10px;
+      transition:.18s ease;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); border-color: rgba(255,255,255,.18)}
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(34,197,94,.78));
+      border-color: rgba(34,197,94,.35);
+      color:#07130b;
+    }
+    .btn-primary:hover{border-color: rgba(34,197,94,.55)}
+    .btn-secondary{
+      background: linear-gradient(135deg, rgba(96,165,250,.95), rgba(96,165,250,.72));
+      border-color: rgba(96,165,250,.35);
+      color:#06111f;
+    }
+    .hero{
+      padding:56px 0 24px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr; }
+      .nav-links{display:none}
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px;
+      line-height:1.08;
+      letter-spacing:-.5px;
+    }
+    @media (max-width: 520px){ h1{font-size:34px} }
+    .sub{
+      color:var(--muted);
+      font-size:18px;
+      margin: 0 0 18px;
+      max-width: 62ch;
+    }
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+    .small{font-size:13px; color:var(--muted)}
+    .card{
+      background: rgba(17,24,39,.72);
+      border:1px solid rgba(36,48,69,.7);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .card h3{margin:0 0 8px; font-size:18px}
+    .kpis{
+      display:grid; grid-template-columns: 1fr 1fr; gap:12px;
+      margin-top:12px;
+    }
+    .kpi{
+      padding:12px; border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .kpi b{display:block; font-size:18px}
+    .kpi span{color:var(--muted); font-size:13px}
+    section{padding:28px 0}
+    .section-title{
+      display:flex; align-items:end; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .section-title h2{margin:0; font-size:26px}
+    .section-title p{margin:0; color:var(--muted); max-width:70ch}
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .grid-2{display:grid; grid-template-columns: repeat(2, 1fr); gap:14px}
+    @media (max-width: 980px){
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+    }
+    .list{margin:10px 0 0; padding:0; list-style:none}
+    .list li{padding:10px 0; border-bottom:1px solid rgba(36,48,69,.65); color:var(--text)}
+    .list li:last-child{border-bottom:0}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px; font-size:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+    }
+    .pill.good{color:#04140b; background: rgba(34,197,94,.92); border-color: rgba(34,197,94,.35)}
+    .pill.mid{color:#1a1203; background: rgba(245,158,11,.92); border-color: rgba(245,158,11,.35)}
+    .pill.bad{color:#1a0505; background: rgba(239,68,68,.92); border-color: rgba(239,68,68,.35)}
+    .steps{counter-reset: step}
+    .step{
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .step:before{
+      counter-increment: step;
+      content: counter(step);
+      display:inline-flex; align-items:center; justify-content:center;
+      width:30px; height:30px; border-radius:10px;
+      background: rgba(96,165,250,.20);
+      border:1px solid rgba(96,165,250,.35);
+      margin-bottom:10px;
+      font-weight:800;
+      color:var(--text);
+    }
+    .step h4{margin:6px 0 6px}
+    .step p{margin:0; color:var(--muted)}
+    .pricing{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;
+    }
+    @media (max-width: 980px){ .pricing{grid-template-columns:1fr} }
+    .price{
+      position:relative;
+      overflow:hidden;
+    }
+    .price .tag{
+      position:absolute; top:14px; right:14px;
+      font-size:12px; color:#06111f;
+      background: rgba(96,165,250,.90);
+      border:1px solid rgba(96,165,250,.45);
+      padding:6px 10px; border-radius:999px;
+      font-weight:700;
+    }
+    .price h3{margin:0 0 6px}
+    .price .amount{font-size:28px; font-weight:900; letter-spacing:-.4px; margin:8px 0}
+    .price .meta{color:var(--muted); font-size:13px; margin-top:-6px}
+    .price ul{margin:12px 0 0; padding-left:18px; color:var(--text)}
+    .price li{margin:8px 0; color:var(--text)}
+    .form{
+      display:grid; gap:12px;
+    }
+    label{font-size:13px; color:var(--muted)}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:100px; resize:vertical}
+    input::file-selector-button{
+      border:0;
+      padding:10px 12px;
+      border-radius:10px;
+      margin-right:10px;
+      background: rgba(255,255,255,.10);
+      color:var(--text);
+      cursor:pointer;
+    }
+    .hint{color:var(--muted); font-size:12px}
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    @media (max-width: 640px){ .two{grid-template-columns:1fr} }
+    footer{
+      padding:28px 0 44px;
+      border-top:1px solid rgba(36,48,69,.7);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footer-grid{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    @media (max-width: 980px){ .footer-grid{grid-template-columns:1fr} }
+    .notice{
+      border:1px solid rgba(245,158,11,.35);
+      background: rgba(245,158,11,.08);
+      padding:12px 14px;
+      border-radius: 14px;
+      color: #fcd34d;
+      font-size:13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>PIP Ready – Mobbing</div>
+        </div>
+        <div class="nav-links">
+          <a href="#co-otrzymujesz">Co otrzymujesz</a>
+          <a href="#jak-dziala">Jak działa</a>
+          <a href="#pakiety">Pakiety</a>
+          <a href="#faq">FAQ</a>
+          <a href="#zamow">Zamów</a>
+        </div>
+        <a class="btn btn-primary" href="#zamow">Zamów audyt</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">Audyt + raport A/B/C + plan 14/30 dni + dokumenty | realizacja online</div>
+          <h1>Gotowość firmy na kontrolę PIP i ryzyko pozwu mobbingowego w 7 dni.</h1>
+          <p class="sub">
+            Porządkujemy procedury i dowody działań prewencyjnych. Dostajesz raport ryzyk, plan naprawczy oraz (w wyższych pakietach)
+            komplet dokumentów antymobbingowych i instrukcję, jak bezpiecznie przejść kontrolę.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#zamow">Zamów audyt</a>
+            <a class="btn btn-secondary" href="#pakiety">Zobacz pakiety</a>
+            <a class="btn" href="#co-otrzymujesz">Co klient kupuje?</a>
+          </div>
+          <p class="small" style="margin-top:12px;">
+            Uwaga: to nie jest „ocena, czy był mobbing”. To audyt gotowości proceduralnej + wdrożeniowe dokumenty i instrukcje.
+          </p>
+        </div>
+
+        <aside class="card">
+          <h3>W skrócie</h3>
+          <ul class="list">
+            <li><b>Forma:</b> 100% online (standard)</li>
+            <li><b>Efekt:</b> raport PDF + plan działań + dokumenty</li>
+            <li><b>Ocena:</b> A / B / C (ryzyko PIP i sporu)</li>
+            <li><b>Termin:</b> standardowo do 7 dni roboczych</li>
+          </ul>
+
+          <div class="kpis">
+            <div class="kpi">
+              <b>Raport A/B/C</b>
+              <span>czytelna mapa ryzyk</span>
+            </div>
+            <div class="kpi">
+              <b>Plan 14/30</b>
+              <span>kroki wdrożenia</span>
+            </div>
+            <div class="kpi">
+              <b>Manual PIP</b>
+              <span>co okazać i jak reagować</span>
+            </div>
+            <div class="kpi">
+              <b>Dokumenty</b>
+              <span>PRO/PREMIUM</span>
+            </div>
+          </div>
+
+          <div class="notice" style="margin-top:14px;">
+            Najczęstszy problem w firmach: „procedura jest, ale martwa” – bez rejestru, dowodów reakcji i szkoleń.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="co-otrzymujesz">
+      <div class="container">
+        <div class="section-title">
+          <h2>Co klient kupuje</h2>
+          <p>Nie „prawo”. Kupujesz system odporności proceduralnej: spokój przed PIP, mniejsze ryzyko sporu i gotowe papiery.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="pill good">Ochrona</div>
+            <h3>Odporność na kontrolę PIP</h3>
+            <p class="small">Porządek w dokumentach i dowodach działań, tak żeby inspektor widział realną prewencję i reakcję.</p>
+          </div>
+
+          <div class="card">
+            <div class="pill mid">Redukcja ryzyka</div>
+            <h3>Mniejsze ryzyko pozwu</h3>
+            <p class="small">Procedury, terminy, rejestr i ścieżka działania minimalizują chaos i błędy, które potem „karmią” spór.</p>
+          </div>
+
+          <div class="card">
+            <div class="pill">Wdrożenie</div>
+            <h3>Gotowe dokumenty i plan</h3>
+            <p class="small">Raport, plan 14/30 dni, instrukcja PIP oraz pakiet dokumentów (w PRO/PREMIUM) gotowy do wdrożenia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="container">
+        <div class="section-title">
+          <h2>Najczęstsze luki, które widzi PIP</h2>
+          <p>To obszary powtarzalne – dlatego da się to ująć checklistą i zrobić produkt, a nie „sprawę na rozmowy”.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Ryzyka proceduralne</h3>
+            <ul class="list">
+              <li>Brak procedury antymobbingowej lub procedura nieaktualna</li>
+              <li>Brak kanału zgłoszeń i terminów reakcji</li>
+              <li>Brak zakazu retorsji i zasad poufności</li>
+              <li>Brak bezstronnego trybu rozpoznania (komisja/koordynator)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Ryzyka dowodowe</h3>
+            <ul class="list">
+              <li>Brak rejestru zgłoszeń (anonimizowanego)</li>
+              <li>Brak protokołów działań i decyzji po zgłoszeniach</li>
+              <li>Brak dowodów szkoleń kadry</li>
+              <li>„Procedura na papierze” – brak realnych działań</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jak-dziala">
+      <div class="container">
+        <div class="section-title">
+          <h2>Jak działa usługa (online)</h2>
+          <p>Standardowo bez dojazdów. Jeździmy tylko w wariancie enterprise/premium na życzenie.</p>
+        </div>
+
+        <div class="grid-2 steps">
+          <div class="step">
+            <h4>Formularz (10–15 min)</h4>
+            <p>Podstawowe dane firmy + pytania o procedury, szkolenia i sposób obsługi zgłoszeń.</p>
+          </div>
+          <div class="step">
+            <h4>Upload dokumentów</h4>
+            <p>Procedury, regulaminy, dowody szkoleń, (opcjonalnie) anonimizowane przykłady działań po zgłoszeniach.</p>
+          </div>
+          <div class="step">
+            <h4>Audyt checklistą</h4>
+            <p>Ocena punkt po punkcie + przypisanie ryzyk A/B/C i wskazanie luk krytycznych.</p>
+          </div>
+          <div class="step">
+            <h4>Raport + plan + dokumenty</h4>
+            <p>Raport PDF, plan 14/30 dni, instrukcja PIP. W PRO/PREMIUM: komplet dokumentów i materiały wdrożeniowe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pakiety">
+      <div class="container">
+        <div class="section-title">
+          <h2>Pakiety i ceny</h2>
+          <p>Wybierz poziom w zależności od tego, czy chcesz tylko diagnozę, czy od razu komplet dokumentów i dowody prewencji.</p>
+        </div>
+
+        <div class="pricing">
+          <div class="card price">
+            <h3>BASIC</h3>
+            <div class="amount">2 500 – 3 500 zł</div>
+            <div class="meta">Audyt + raport + plan działań</div>
+            <ul>
+              <li>Raport PIP Ready – Mobbing (A/B/C)</li>
+              <li>Plan naprawczy 14/30 dni</li>
+              <li>Instrukcja „Kontrola PIP – co okazać”</li>
+            </ul>
+            <div class="cta-row" style="margin-top:14px;">
+              <a class="btn btn-primary" href="#zamow">Zamów BASIC</a>
+            </div>
+          </div>
+
+          <div class="card price">
+            <span class="tag">Najczęściej wybierany</span>
+            <h3>PRO</h3>
+            <div class="amount">5 000 – 7 000 zł</div>
+            <div class="meta">Audyt + komplet dokumentów wdrożeniowych</div>
+            <ul>
+              <li>Wszystko z BASIC</li>
+              <li>Procedura antymobbingowa (wdrożeniowa)</li>
+              <li>Rejestr zgłoszeń + wzory pism i protokołów</li>
+              <li>Checklisty HR i menedżerów</li>
+            </ul>
+            <div class="cta-row" style="margin-top:14px;">
+              <a class="btn btn-primary" href="#zamow">Zamów PRO</a>
+            </div>
+          </div>
+
+          <div class="card price">
+            <h3>PREMIUM</h3>
+            <div class="amount">8 000 – 12 000 zł</div>
+            <div class="meta">Pełna tarcza + dowody prewencji</div>
+            <ul>
+              <li>Wszystko z PRO</li>
+              <li>Szkolenie VOD dla kadry + materiały</li>
+              <li>Konsultacja wdrożeniowa (60 min)</li>
+              <li>Aktualizacja dokumentów 12 mies. (1 pakiet zmian)</li>
+            </ul>
+            <div class="cta-row" style="margin-top:14px;">
+              <a class="btn btn-primary" href="#zamow">Zamów PREMIUM</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="small" style="margin-top:12px;">
+          Ceny orientacyjne. Ostateczna wycena zależy od: liczby pracowników, złożoności struktury (oddziały), branży i dostępności dokumentów.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>FAQ</h2>
+          <p>Najczęstsze pytania, które padają przed zamówieniem.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Czy to jest „ocena, czy był mobbing”?</h3>
+            <p class="small">Nie. Audyt dotyczy gotowości proceduralnej i ryzyk (PIP/spór). Nie prowadzimy „śledztwa”, nie rozstrzygamy konfliktu.</p>
+          </div>
+          <div class="card">
+            <h3>Czy trzeba, żeby ktoś przyjechał?</h3>
+            <p class="small">Standardowo nie. Produkt jest zaprojektowany jako online. Dojazd tylko w wariancie enterprise/premium na życzenie.</p>
+          </div>
+          <div class="card">
+            <h3>Co jeśli nie mamy żadnych dokumentów?</h3>
+            <p class="small">BASIC da diagnozę i plan. Jeśli chcesz od razu „zamknąć temat” dokumentami – wybierz PRO.</p>
+          </div>
+          <div class="card">
+            <h3>Jakie dane musimy przekazać?</h3>
+            <p class="small">Minimalne: liczba pracowników, branża, posiadane procedury/regulaminy, dowody szkoleń. Zgłoszenia – bez danych wrażliwych.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zamow">
+      <div class="container">
+        <div class="section-title">
+          <h2>Zamów audyt / zapytaj o wycenę</h2>
+          <p>To jest przykładowy formularz. Podłącz go do swojego systemu (np. Formspree, Make/Zapier, Tally/Typeform).</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Formularz zamówienia</h3>
+            <!--
+              PODŁĄCZENIE:
+              1) Najprościej: Formspree (wstaw swój endpoint do action="...")
+              2) Alternatywnie: własny backend (np. FastAPI) + S3/Drive na pliki
+              3) Jeśli pliki mają iść osobno: zamień file input na link do uploadu (Drive/Dropbox)
+            -->
+            <form class="form" action="#" method="post" enctype="multipart/form-data">
+              <div class="two">
+                <div>
+                  <label for="firma">Nazwa firmy</label>
+                  <input id="firma" name="firma" placeholder="Np. XYZ Sp. z o.o." required />
+                </div>
+                <div>
+                  <label for="email">E-mail kontaktowy</label>
+                  <input id="email" name="email" type="email" placeholder="np. hr@firma.pl" required />
+                </div>
+              </div>
+
+              <div class="two">
+                <div>
+                  <label for="pracownicy">Liczba pracowników</label>
+                  <select id="pracownicy" name="pracownicy" required>
+                    <option value="" disabled selected>Wybierz</option>
+                    <option>1–19</option>
+                    <option>20–49</option>
+                    <option>50–99</option>
+                    <option>100–249</option>
+                    <option>250+</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="pakiet">Pakiet</label>
+                  <select id="pakiet" name="pakiet" required>
+                    <option value="" disabled selected>Wybierz</option>
+                    <option>BASIC</option>
+                    <option>PRO</option>
+                    <option>PREMIUM</option>
+                    <option>Chcę wycenę (indywidualnie)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="two">
+                <div>
+                  <label for="branża">Branża</label>
+                  <input id="branża" name="branża" placeholder="np. handel, produkcja, IT, usługi" />
+                </div>
+                <div>
+                  <label for="oddzialy">Oddziały / lokalizacje</label>
+                  <input id="oddzialy" name="oddzialy" placeholder="np. 1 siedziba / 3 oddziały" />
+                </div>
+              </div>
+
+              <div>
+                <label for="dokumenty">Upload dokumentów (opcjonalnie na start)</label>
+                <input id="dokumenty" name="dokumenty" type="file" multiple />
+                <div class="hint">Możesz dodać: procedurę antymobbingową, regulaminy, dowody szkoleń (PDF/DOC). Jeśli wolisz, wyślesz je po otrzymaniu linku.</div>
+              </div>
+
+              <div>
+                <label for="uwagi">Uwagi / kontekst (bez danych wrażliwych)</label>
+                <textarea id="uwagi" name="uwagi" placeholder="Np. czy były zgłoszenia w ostatnich 24 miesiącach, czy firma ma HR, czy jest planowana kontrola PIP."></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Wyślij zgłoszenie</button>
+              <div class="hint">Po wysłaniu otrzymasz maila z potwierdzeniem i listą dokumentów do przekazania (jeśli nie dodasz ich teraz).</div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Co dostaniesz po zgłoszeniu</h3>
+            <ul class="list">
+              <li>1) Potwierdzenie + zakres audytu</li>
+              <li>2) Lista dokumentów do przekazania (checklista)</li>
+              <li>3) Termin realizacji i instrukcja przekazania plików</li>
+              <li>4) Raport PDF + plan 14/30 dni</li>
+              <li>5) (PRO/PREMIUM) Komplet dokumentów wdrożeniowych</li>
+            </ul>
+
+            <div class="notice" style="margin-top:14px;">
+              Tip: jeśli chcesz maksymalnej skali, zrób to „na plikach” — zero spotkań jako standard, call tylko w PREMIUM.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <b>Dane firmy</b><br />
+          Nazwa / NIP / KRS<br />
+          Adres<br />
+          E-mail: kontakt@twojadomena.pl
+        </div>
+        <div>
+          <b>Dokumenty</b><br />
+          <a href="#" style="text-decoration:underline;">Polityka prywatności</a> •
+          <a href="#" style="text-decoration:underline;">RODO</a> •
+          <a href="#" style="text-decoration:underline;">Regulamin</a><br />
+          <span class="hint">Wstaw linki do swoich dokumentów i danych identyfikacyjnych.</span>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:14px;">
+        Informacja: audyt dotyczy gotowości proceduralnej i dokumentacyjnej. Nie stanowi porady prawnej dla konkretnego sporu bez odrębnego zlecenia.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
